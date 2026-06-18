@@ -1,63 +1,171 @@
-# 🎬 CineFlux AI
+# 🎬 ReelCraft – Automated Story-to-Video Generation Platform
 
-**CineFlux AI** is a fully automated, end-to-end cinematic AI movie generator. Feed it a single text prompt, and the pipeline immediately breaks it down into a multi-scene film complete with 8K images, cinematic camera motion, a custom AI Voiceover narrator, specifically timed environmental sound effects, and an epic background score. 
+## Overview
 
-Built on **Next.js 14**, this architectural marvel leverages bleeding-edge open-source tools to enable a nearly **100% Free** movie generation pipeline without relying on predatory API credit loops.
+ReelCraft is an AI-powered cinematic content generation platform that transforms simple text prompts into fully narrated videos through an automated multimedia generation pipeline. The system combines story generation, scene creation, image synthesis, voice narration, audio processing, and video rendering to create engaging visual content with minimal user input.
 
----
-
-## ⚡ Features & The 100% Free Pipeline
-- **🧠 Story & Prompt Engineering (Llama-3):** Uses **Groq (llama-3.1-8b)** lightning-fast inference to parse raw user prompts into structured, highly-detailed 2-second film scenes natively output in JSON.
-- **🎨 Ultra-Realistic Image Generation (FLUX):** Generates photorealistic base frames for every scene securely via **Pollinations.ai / HuggingFace Serverless**, hitting 100% prompt adherence without credit walls.
-- **🎥 Automated Ken Burns Engine (FFmpeg):** Completely bypasses paid AI video APIs (like Runway or Midjourney) by mapping complex mathematical panning, zooming, and tilting over high-res FLUX images directly via local FFmpeg hardware acceleration.
-- **🎙 Continuous AI Voiceover (Google TTS):** Programmatically converts the LLM's dynamic story scripts into an actual robot narrator that speaks over the film with mathematically perfect cross-scene timing.
-- **🔊 Dynamic Sound Effect Extractor (NLP):** Employs custom algorithmic keyword-extraction to parse the story for sound triggers (e.g., "laser", "wind", "explosion") and dynamically queries the open **MyInstants** API to layer real MP3 sound effects into the specific video scene exactly when the action occurs.
-- **🎼 Professional Audio Mixing:** Utilizes advanced generic audio multiplexing (`amix`) to beautifully compress and crossfade 15+ Voiceover/SFX/BGM tracks into a single MP4 with zero overlaps or audio stuttering.
-
-*Premium Fallbacks Included:* Integrates API logic for paying users wanting to swap out the free Ken Burns engine for **Kling**, **Minimax**, **RunwayML Gen-3**, or **Luma Dream Machine**.
+The platform is designed to simplify video production by automating multiple creative workflows and integrating modern AI technologies into a unified end-to-end solution.
 
 ---
 
-## 🛠️ Tech Stack
-- **Framework:** Next.js 14, React, TypeScript, Tailwind CSS, Framer Motion
-- **LLM Agent:** Groq (Llama-3.1-8b)
-- **Image Serving:** HuggingFace / Black Forest Labs FLUX.1
-- **Video & Audio Rendering:** `fluent-ffmpeg` / `ffmpeg-static`
-- **Audio Pipelines:** Google Translate TTS API, MyInstants Soundboard API, SoundHelix BGM.
+## ✨ Key Features
+
+### 🧠 AI-Powered Story Generation
+
+Transforms user prompts into structured stories and scene descriptions using Large Language Models (LLMs).
+
+### 🎨 Automated Scene Visualization
+
+Generates high-quality visual assets for each scene based on AI-generated descriptions.
+
+### 🎙 Intelligent Voice Narration
+
+Creates synchronized voiceovers that narrate the generated story across multiple scenes.
+
+### 🎥 Video Composition Pipeline
+
+Automatically combines generated images, narration, transitions, and multimedia assets into a complete video.
+
+### 🔊 Audio Enhancement
+
+Supports background music integration and scene-based audio processing for improved viewing experience.
+
+### ⚡ End-to-End Automation
+
+Automates the complete workflow from text prompt to final video generation without requiring manual editing.
 
 ---
 
-## 🚀 Quick Start
+## 🛠 Technology Stack
 
-1. **Clone & Install**
-   ```bash
-   git clone https://github.com/your-username/cineflux-ai.git
-   cd cineflux-ai
-   npm install
-   ```
+### Frontend
 
-2. **Environment Variables**
-   Create a `.env.local` file in the root of the project:
-   ```env
-   GROQ_API_KEY=your_groq_key             # Required: Powers the script breakdown
-   HUGGINGFACE_API_KEY=your_hf_key        # Optional: For premium HF inference if needed
-   KLING_ACCESS_TOKEN=your_kling_jwt      # Optional: Premium video generation
-   MINIMAX_API_KEY=your_minimax_key       # Optional: Premium video generation
-   RUNWAYML_API_SECRET=your_runway_secret # Optional: Premium video generation
-   LUMA_API_KEY=your_luma_key             # Optional: Premium video generation
-   ```
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Framer Motion
 
-3. **Run the Server**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` to access the CineFlux AI Studio.
+### Backend & Processing
+
+* Node.js
+* AI Services
+* Multimedia Processing Pipelines
+
+### Video & Audio Processing
+
+* FFmpeg
+* Automated Rendering Workflows
+* Voice Synthesis Services
+
+### AI Components
+
+* Large Language Models (LLMs)
+* Story Generation Pipelines
+* Scene Description Generation
+* Content Processing Workflows
+
+---
+
+## 🔄 System Workflow
+
+User Prompt
+
+↓
+
+Story Generation
+
+↓
+
+Scene Breakdown
+
+↓
+
+Image Generation
+
+↓
+
+Voice Narration
+
+↓
+
+Audio Processing
+
+↓
+
+Video Rendering
+
+↓
+
+Final Video Output
 
 ---
 
-## 💡 Troubleshooting
-* **Video Missing Audio on Download?** The download button has been specifically engineered to utilize Binary `Blob` URLs to bypass Chromium limits on mass data string truncation. If you're modifying the `<video>` player, never use an `a.href = data:video...` for high-fidelity outputs.
-* **Server 500 on Audio Merge?** Due to strict FFmpeg `amix` volume dropping architecture, the pipeline expects *at least two* distinct audio inputs. If generating without SFX, our custom `amix` bypass logic kicks in natively. Ensure `google-tts-api` network calls aren't firewalled.
+## 🚀 Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/Naveen-kumar-m3/ReelCraft-Automated-Story-to-Video-Generation-Platform.git
+
+cd ReelCraft-Automated-Story-to-Video-Generation-Platform
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Configure Environment Variables
+
+Create a `.env.local` file and configure the required API keys.
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
 
 ---
-*Built aggressively to democratize Cinematic AI Generation.*
+
+## 🎯 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+* AI-powered content generation
+* Full-stack application development
+* Multimedia processing workflows
+* API integration
+* Automated video rendering
+* Large Language Model applications
+* End-to-end system design
+
+---
+
+## 📌 Future Enhancements
+
+* Multi-language narration support
+* Custom voice selection
+* Advanced video effects and transitions
+* User project management dashboard
+* Cloud-based rendering support
+* AI-assisted video editing features
+
+---
+
+## 👨‍💻 Developer
+
+Naveen Kumar M
+
+Integrated M.Sc. Software Systems
+
+PSG College of Technology
+
+GitHub: https://github.com/Naveen-kumar-m3
